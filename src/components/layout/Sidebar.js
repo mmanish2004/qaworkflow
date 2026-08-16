@@ -1,0 +1,6 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { StatusBadge } from '../workflow/StatusBadge';
+import '../../styles/layout.css';
+export function Sidebar({ steps, currentStep, onStepClick }) {
+    return (_jsxs("aside", { className: "qa-sidebar", children: [_jsxs("nav", { className: "workflow-nav", children: [_jsx("h2", { className: "nav-title", children: "Workflow Steps" }), _jsx("ul", { className: "steps-list", children: steps.map(step => (_jsxs("li", { className: `step-item ${currentStep === step.id ? 'active' : ''} ${step.status}`, onClick: () => onStepClick(step.id), children: [_jsxs("div", { className: "step-indicator", children: [_jsx("span", { className: "step-number", children: step.id }), step.approved && _jsx("span", { className: "step-checkmark", children: "\u2713" })] }), _jsxs("div", { className: "step-content", children: [_jsx("p", { className: "step-name", children: step.name }), _jsx(StatusBadge, { status: step.status, size: "sm" })] })] }, step.id))) })] }), _jsx("div", { className: "sidebar-footer", children: _jsx("p", { className: "workflow-hint", children: "\uD83D\uDC49 Complete each step and wait for approval before proceeding" }) })] }));
+}

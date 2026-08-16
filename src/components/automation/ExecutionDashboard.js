@@ -1,0 +1,21 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import '../../styles/components.css';
+export function AutomationExecution({ tests, results, isLoading, onExecuteTests, }) {
+    const stats = {
+        total: tests.length,
+        passed: results.filter(r => r.status === 'passed').length,
+        failed: results.filter(r => r.status === 'failed').length,
+        blocked: results.filter(r => r.status === 'blocked').length,
+    };
+    const passRate = stats.total > 0 ? Math.round((stats.passed / stats.total) * 100) : 0;
+    return (_jsxs("div", { className: "automation-execution", children: [_jsxs("div", { className: "execution-header", children: [_jsx("h2", { children: "\u2699\uFE0F Automation Execution Dashboard" }), _jsx("button", { className: "btn btn-primary", onClick: onExecuteTests, disabled: isLoading || tests.length === 0, children: isLoading ? '⏳ Executing...' : '▶️ Execute Tests' })] }), _jsxs("div", { className: "execution-stats-grid", children: [_jsxs("div", { className: "stat-card total", children: [_jsx("span", { className: "stat-value", children: stats.total }), _jsx("span", { className: "stat-label", children: "Total Tests" })] }), _jsxs("div", { className: "stat-card passed", children: [_jsx("span", { className: "stat-value", children: stats.passed }), _jsx("span", { className: "stat-label", children: "Passed" })] }), _jsxs("div", { className: "stat-card failed", children: [_jsx("span", { className: "stat-value", children: stats.failed }), _jsx("span", { className: "stat-label", children: "Failed" })] }), _jsxs("div", { className: "stat-card blocked", children: [_jsx("span", { className: "stat-value", children: stats.blocked }), _jsx("span", { className: "stat-label", children: "Blocked" })] })] }), _jsxs("div", { className: "pass-rate-section", children: [_jsx("h3", { children: "Pass Rate" }), _jsx("div", { className: "pass-rate-bar", children: _jsx("div", { className: "pass-rate-fill", style: {
+                                width: `${passRate}%`,
+                                backgroundColor: passRate >= 80 ? '#10b981' : passRate >= 50 ? '#f59e0b' : '#ef4444',
+                            } }) }), _jsxs("span", { className: `pass-rate-text ${passRate >= 80 ? 'good' : passRate >= 50 ? 'warning' : 'poor'}`, children: [passRate, "%"] })] }), results.length > 0 && (_jsxs("div", { className: "results-section", children: [_jsx("h3", { children: "Test Results" }), _jsx("div", { className: "results-table", children: _jsxs("table", { children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { children: "Test ID" }), _jsx("th", { children: "Test Name" }), _jsx("th", { children: "Status" }), _jsx("th", { children: "Duration" }), _jsx("th", { children: "Error/Details" })] }) }), _jsx("tbody", { children: results.map(result => (_jsxs("tr", { className: `status-${result.status}`, children: [_jsx("td", { className: "test-id", children: result.testId }), _jsx("td", { className: "test-name", children: result.testName }), _jsx("td", { children: _jsx("span", { className: `status-badge ${result.status}`, children: result.status === 'passed'
+                                                        ? '✓ Passed'
+                                                        : result.status === 'failed'
+                                                            ? '✗ Failed'
+                                                            : result.status === 'blocked'
+                                                                ? '⛔ Blocked'
+                                                                : '⊘ Skipped' }) }), _jsx("td", { className: "duration", children: result.duration ? `${result.duration}ms` : '-' }), _jsx("td", { className: "error-details", children: result.error || '-' })] }, result.testId))) })] }) })] })), tests.length > 0 && results.length === 0 && (_jsxs("div", { className: "empty-state-box", children: [_jsxs("p", { children: ["\u2713 ", tests.length, " test scripts ready for execution"] }), _jsx("p", { children: "Click \"Execute Tests\" to run all tests" })] })), tests.length === 0 && (_jsx("div", { className: "empty-state", children: "No automation tests available. Generate tests in the previous step." }))] }));
+}
